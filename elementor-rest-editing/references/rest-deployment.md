@@ -32,3 +32,9 @@ On accidental conflict or regression, stop concurrent writes, recover only your 
 Use explicit UTF-8 and avoid BOM/ANSI rewrites. Send HTTP JSON with a proper content type and UTF-8 bytes. PowerShell variable names are case-insensitive; avoid header/content name collisions. Use literal paths and safe shell quoting; do not place secrets into scripts, commits or terminal output. For HTTP status failures inspect the response and route capabilities before retrying; do not retry a possibly successful mutation without readback.
 
 For an offline first-pass structural guard: `python scripts/verify_tree.py before.json after.json --allow <expected-node-id> ...`. It detects unexpected node edits, adds/removals, ordering and type drift. Inspect the actual allowed-node field diff separately; it does not authorize changes or test rendering.
+
+## Cache-optimizer and measured frontend pitfalls
+
+A deferral/guest cache layer can rewrite inline scripts, image attributes, and initial HTML. Verify the first guest visit in a fresh browser context, before pointer interaction, and inspect navigation/resource timing; a second document reload can invalidate a single-navigation benchmark. If an essential scoped widget initializer is delayed, use the installed optimizer's supported exclusions for that script only; verify direct startup and repeated visits. Do not disable global caching, tracking, ads, or consent flows just to improve a lab score.
+
+For WebMCP or similar emerging browser APIs, feature-detect and degrade gracefully; verify real native registration and invocation using a supported browser context, not a mock. Keep public read-only tools constrained to public data and validate the schema. Distinguish experimental feature flags from broadly deployed browser support.

@@ -25,3 +25,9 @@ Carousels: never make first swipe depend on entrance script initialization. Use 
 ## Browser checklist
 
 At 320/390, tablet breakpoint, 1024/1440 and wide desktop if applicable: check no unexpected horizontal overflow, all visible content loads, input/scroll/keyboard order remains logical, header/menus/buttons do not shift, reduced motion uses a static equivalent, focus rings visible. Check actual load-more results and loading contrast, not just an onclick. Capture representative screenshots after scrolling and rendering, inspect them. Record scope, actual observed dimensions, tested routes and remaining limitations. A pixel-perfect screenshot at one width is not evidence of working interactions or other breakpoints.
+
+## Stable startup and motion performance
+
+When native widgets or custom metadata mount after paint, reserve the actual settled dimensions (including header/footer strips) in CSS before initialization. Measure layout-shift sources and compare before/after screenshots at the actual breakpoint, pointer capabilities and height; do not assume a fixed reserve works across different carousel geometries. A hidden fallback divider that vanishes on enhancement can itself cause a shift. Scope CSS to the same capability branch and preserve focus, drag/swipe and reduced-motion behavior.
+
+Use existing handcrafted motion references as design input, not a mandate to add animation. Prefer compositor transforms/opacity and CSS scroll/view timelines for genuine scroll containers when supported; feature-detect both timeline and range, keep content visible without enhancement, respect reduced motion, and retain native fallback or existing interaction logic. Avoid replacing gesture-driven transformed carousels with an incompatible CSS scroll timeline.
